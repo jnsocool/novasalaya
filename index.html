@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOVA SALAYA</title>
-<meta name="claude:search" content="A community web platform prototype for monitoring nicotine risk factors in a Thai community, with four screens: a surveillance map of community shops and environmental risk spots, an anonymous reporting and youth activities portal, a back-office case management system, and a core-team meeting and KPI audit dashboard. Thai-language interface with navy headers, teal accents and orange risk markers, like a municipal civic-tech dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -93,10 +92,10 @@ nav.top a.on{background:var(--teal);color:#fff}
  <div class="m-left">
   <h2>แผนที่เฝ้าระวังภาคีร้านค้าชุมชนสาลวัน (1 หมู่บ้านนำร่อง)</h2>
   <div class="mapbox" id="mapbox">
-   <img id="mapimg" src="img/map.jpg" alt="แผนที่ชุมชนสาลวัน แสดงร้านค้าภาคีและจุดเสี่ยงสภาพแวดล้อม 6 จุด">
+   <img id="mapimg" src="./map.jpg" alt="แผนที่ชุมชนสาลวัน แสดงร้านค้าภาคีและจุดเสี่ยงสภาพแวดล้อม 6 จุด">
    <div id="ins">
-    <div class="ins" style="left:21.43%;top:46.6%;width:10.42%;height:12.46%"><img src="img/junction_ai.svg" alt="ภาพ AI จุดที่ 3"><span class="ai">AI</span></div>
-    <div class="ins" style="left:85.7%;top:87.1%;width:10.09%;height:9.57%"><img src="img/night_ai.svg" alt="ภาพ AI จุดที่ 6"><span class="ai">AI</span></div>
+    <div class="ins" style="left:21.43%;top:46.6%;width:10.42%;height:12.46%"><img src="./junction_ai.svg" alt="ภาพ AI จุดที่ 3"><span class="ai">AI</span></div>
+    <div class="ins" style="left:85.7%;top:87.1%;width:10.09%;height:9.57%"><img src="./night_ai.svg" alt="ภาพ AI จุดที่ 6"><span class="ai">AI</span></div>
    </div>
    <div id="hots"></div>
   </div>
@@ -194,9 +193,9 @@ textarea.inp{min-height:88px;resize:vertical}
    <label class="l" for="rDet">รายละเอียดเหตุการณ์</label>
    <textarea class="inp" id="rDet">พบพื้นที่รกร้างริมตลิ่ง/จุดอับสายตาและลานออกกำลังกายริมน้ำ มีเศษกิ่งไม้รกครึ้ม แสงสว่างไม่เพียงพอในช่วงเย็น/ค่ำ เสี่ยงต่อการเป็นจุดรวมตัวและจุดเสี่ยงด้านพฤติกรรม</textarea>
    <div class="photos">
-    <figure><img src="img/yard.jpg" alt=""><figcaption>รูปที่ 1: ลานออกกำลังกายริมน้ำ</figcaption></figure>
-    <figure><img src="img/lake.jpg" alt=""><figcaption>รูปที่ 2: จุดอับสายตาริมบึง/ริมตลิ่ง</figcaption></figure>
-    <figure><img src="img/bridge.jpg" alt=""><figcaption>รูปที่ 3: จุดอับใต้สะพาน</figcaption></figure>
+    <figure><img src="./yard.jpg" alt=""><figcaption>รูปที่ 1: ลานออกกำลังกายริมน้ำ</figcaption></figure>
+    <figure><img src="./lake.jpg" alt=""><figcaption>รูปที่ 2: จุดอับสายตาริมบึง/ริมตลิ่ง</figcaption></figure>
+    <figure><img src="./bridge.jpg" alt=""><figcaption>รูปที่ 3: จุดอับใต้สะพาน</figcaption></figure>
    </div>
    <button class="send" type="submit">ส่งข้อมูลแจ้งเบาะแส (ไม่ระบุตัวตน)</button>
    <div class="track" aria-live="polite">
@@ -290,7 +289,7 @@ dialog .db{padding:16px}dialog img{width:100%;max-height:260px;object-fit:cover;
   <label class="l" for="iDet">รายละเอียดสังเกตเบื้องต้น (ไม่ระบุชื่อบุคคล)</label><textarea class="inp" id="iDet">พบจุดอับสายตา/พื้นที่รกร้างริมน้ำ มีเครื่องออกกำลังกายชำรุดและจุดมืดช่วงค่ำ</textarea>
   <label class="l" for="iAct">การดำเนินการขั้นแรก</label><input class="inp" id="iAct" value="ประสานเทศบาลปรับปรุงแสงสว่าง">
   <label class="l" for="iTo">ผู้รับเรื่อง/หน่วยงานเป้าหมาย</label><input class="inp" id="iTo" value="กองสาธารณสุข เทศบาลตำบลศาลายา">
-  <div class="drop"><img src="img/lake.jpg" alt="รูปแนบ"><label>แนบรูปภาพเพิ่มเติม <input type="file" id="iFile" accept="image/*"></label></div>
+  <div class="drop"><img src="./lake.jpg" alt="รูปแนบ"><label>แนบรูปภาพเพิ่มเติม <input type="file" id="iFile" accept="image/*"></label></div>
   <button class="save" type="submit">📝 บันทึกข้อมูลและออก Case ID</button>
  </form>
 </div>
@@ -413,7 +412,7 @@ let tab='spots';
 function renderMap(){
  const list=tab==='spots'?spots:shops;
  $('hots').innerHTML=list.map((p,i)=>`<button class="hs ${tab==='shops'?'shop':''}" style="left:${p.x}%;top:${p.y}%" data-i="${i}" aria-label="${esc(p.n)}"></button>`).join('');
- $('spotList').innerHTML=spots.map((p,i)=>`<button class="spot" data-i="${i}"><span class="ph"><img src="img/${p.img}" alt="">${p.ai?'<span class="ai">ภาพ AI</span>':''}</span><div><b>${esc(p.n)}</b><small>สถานะ: ⚠️ ${esc(p.s)}</small><small>รายละเอียด: ${esc(p.d)}</small>${p.ai?'<em>บริเวณนี้ติด PDPA จึงแสดงเป็นภาพ AI แทน</em>':''}</div></button>`).join('');
+ $('spotList').innerHTML=spots.map((p,i)=>`<button class="spot" data-i="${i}"><span class="ph"><img src="./${p.img}" alt="">${p.ai?'<span class="ai">ภาพ AI</span>':''}</span><div><b>${esc(p.n)}</b><small>สถานะ: ⚠️ ${esc(p.s)}</small><small>รายละเอียด: ${esc(p.d)}</small>${p.ai?'<em>บริเวณนี้ติด PDPA จึงแสดงเป็นภาพ AI แทน</em>':''}</div></button>`).join('');
  $('shopList').innerHTML=shops.map((p,i)=>`<button class="spot" data-i="${i}" style="grid-template-columns:20px 1fr"><i class="dot" style="background:${p.c};margin-top:5px"></i><div><b>${esc(p.n)}</b><small>สถานะ: ${esc(p.s)}</small><small>${esc(p.d)}</small></div></button>`).join('');
 }
 function pick(i){
@@ -427,8 +426,8 @@ $('spotList').addEventListener('click',e=>{const b=e.target.closest('.spot');if(
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('.spot');if(b)pick(+b.dataset.i)});
 function setTab(t){tab=t;$('tSpots').classList.toggle('on',t==='spots');$('tShops').classList.toggle('on',t==='shops');$('repSpots').hidden=t!=='spots';$('repShops').hidden=t!=='shops';renderMap()}
 $('tSpots').onclick=()=>setTab('spots');$('tShops').onclick=()=>setTab('shops');
-$('mt1').onclick=()=>{$('mapimg').src='img/map.jpg';$('hots').hidden=false;$('ins').hidden=false;$('mt1').classList.add('on');$('mt2').classList.remove('on')};
-$('mt2').onclick=()=>{$('mapimg').src='img/boardmap.jpg';$('hots').hidden=true;$('ins').hidden=true;$('mt2').classList.add('on');$('mt1').classList.remove('on')};
+$('mt1').onclick=()=>{$('mapimg').src='./map.jpg';$('hots').hidden=false;$('ins').hidden=false;$('mt1').classList.add('on');$('mt2').classList.remove('on')};
+$('mt2').onclick=()=>{$('mapimg').src='./boardmap.jpg';$('hots').hidden=true;$('ins').hidden=true;$('mt2').classList.add('on');$('mt1').classList.remove('on')};
 renderMap();
 
 /* ---------- page 2 ---------- */
@@ -473,7 +472,7 @@ const log=[
  {t:'15 ธ.ค. 2569, 09:30',c:'CASE-SLY-003',d:'ส่งต่อข้อมูลจุดอับใต้สะพานถึงสวัสดิการสังคมและผู้นำชุมชน',k:'b'},
  {t:'14 ธ.ค. 2569, 16:45',c:'',d:'อสม. ผู้ประสานงานบันทึกข้อมูลจากแบบสำรวจกระดาษ หมู่ 1 เข้าระบบ',k:'o'}];
 let custom={};
-const srcOf=c=>custom[c.id]||`img/${c.img}.jpg`;
+const srcOf=c=>custom[c.id]||`./${c.img}.jpg`;
 function renderCases(){
  $('cases').innerHTML=cases.map((c,i)=>`<tr><td class="id"><b>${esc(c.id)}</b>${esc(c.loc)}</td><td class="img"><img src="${srcOf(c)}" alt=""></td><td>${esc(c.type)}</td><td>${esc(c.org)}</td><td><span class="st ${c.st[0]}">${esc(c.st[1])}</span><small>${esc(fu[i]||'รอกำหนดวันติดตาม')}</small></td><td>${esc(c.by)}</td>
  <td><div class="acts"><button class="btn" data-a="d" data-i="${i}">ดูรายละเอียด</button><button class="btn" data-a="s" data-i="${i}">ส่งต่อ Case</button><button class="btn" data-a="u" data-i="${i}">บันทึก Audit</button></div></td></tr>`).join('');
